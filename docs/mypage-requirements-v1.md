@@ -28,10 +28,13 @@
 
 ## 3. 정보 구조(IA)
 
+전체 앱 IA(4탭: 홈 탐색 / 채팅 / ⊕ 만들기 / 프로필)는 `docs/app-ia-v1.md` 참고. 이 문서는 프로필 탭 내부만 다룬다.
+
 ```
-하단 탭바 (신규)
-├─ 홈    (StudioLanding/StudioHome 기존)
-├─ 채팅  (StudioHome 채팅 모드 기존)
+하단 탭바 (아이콘 4슬롯, 신규 — 상세는 app-ia-v1.md)
+├─ 홈    탐색(디스커버리) 피드
+├─ 채팅  대화 리스트 → 대화 화면(현행 StudioHome)
+├─ ⊕     만들기 액션(생성 위저드 모달, 탭 아님)
 └─ 프로필 = 마이페이지 (신규)
    ├─ 프로필 카드 ──────→ 프로필 상세 (읽기 전용)
    ├─ 플랜·크레딧 카드 ──→ UpgradePage(기존) / Customer Center(기존)
@@ -48,7 +51,7 @@
 
 | ID | 요구사항 | 우선순위 | 구현 메모 |
 |---|---|---|---|
-| NAV-1 | 하단 탭바(홈/채팅/프로필) 도입. `StatefulShellRoute.indexedStack` 기반, 탭별 상태 유지 | P0 | `StudioHomeRoute`/`StudioLandingRoute`는 한 캔버스 위 커스텀 페이드 전환(`_studioHandoffPage`)이므로 셸 래핑 시 전환 애니메이션 회귀 테스트 필요 |
+| NAV-1 | 하단 탭바 아이콘 4슬롯(홈/채팅/⊕/프로필) 도입. 탭 3개는 `StatefulShellRoute.indexedStack`(상태 유지), ⊕는 인덱스 없는 액션 버튼(생성 위저드 모달) | P0 | `StudioHomeRoute`/`StudioLandingRoute`는 한 캔버스 위 커스텀 페이드 전환(`_studioHandoffPage`)이므로 셸 래핑 시 전환 애니메이션 회귀 테스트 필요. 상세는 `app-ia-v1.md` |
 | NAV-2 | 탭 전환이 진행 중인 음성/영상 통화를 끊지 않아야 함 | P0 | `StudioVoiceSessionHost`가 라우터 상위에 있어 기본 충족 — 확인만 |
 | NAV-3 | 통화(풀스크린) 중에는 탭바 숨김 | P1 | |
 
