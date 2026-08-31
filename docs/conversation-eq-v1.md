@@ -45,6 +45,8 @@
 
 ## 3. 파리티의 구조적 해법 — 서버 공통 코어 (C-*)
 
+> **상태 (2026-08-31): S1 구현 완료 — `studio-beni` 브랜치 `claude/s1-parity-wiring` (`b65b61b`), 머지 대기.** C1(`chatStack.ts` 단일 조립기, v2 엔진 단일 소스) · C2(`writeChatTurn` 전 경로 extraction) · C3(Beni personas 행 실체화 + 레거시 호환 필터 + 1회 백필 라우트) · C4(`engine.selfcheck.ts`) · C6(salience 산출·저장 + lastSurfacedAt 12h 홀드백) · W1~W3 · A1~A2 포함. **머지·배포 후 어드민으로 `POST /api/admin/migrations/beni-chatlog` 1회 호출 필요.** 미포함: C5/A3·A4 모델 결정(플레이그라운드 A/B 후), F1 선발화(클라 작업 동반).
+
 | ID | 내용 | 우선순위 |
 |---|---|---|
 | C1 | **프롬프트 조립기 단일화**: `buildChatInstructionStack()`을 유일한 조립기로 승격 — v2 엔진(웹 라우트 인라인 → `chatInstructions.ts`로 이동, 구판 대체) + 성격 + 비주얼 + runtime_context + today_context + USER_MEMORY 전 레이어 포함. 웹 세션 라우트도 이걸 import. **이후 모든 프롬프트 개선은 한 곳만 고치면 앱·웹 동시 적용** | P0 |
